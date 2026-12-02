@@ -1,3 +1,3 @@
 # Standart grup
 
-Kaynak projenin kendi talimatları ve Codex'in normal çalışma ayarları korunacak. Bu grup için ek token optimizasyonu talimatı verilmeyecek. Bu dosya deney ajanına verilmez.
+[Grup tanımında](../gruplar.toml) yalnızca ortak görev kullanılır. Optimize grup aynı görevin sonuna ek çalışma kurallarını alır. [Ortak Codex yapılandırması](../ortak.toml), kaynak commit, Python bağımlılıkları ve süre sınırı iki grupta da aynıdır. Her çalışmada yeni Codex ortamı oluşturulur ve csvkit'in kendi talimatları korunur.

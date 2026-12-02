@@ -7,20 +7,24 @@ kaynak:
   lisans: MIT
 ajan:
   arac: Codex CLI
-  surum: null
-  model: null
-  akil_yurutme: null
-  kimlik_dogrulama_turu: null
+  surum: "0.172.0"
+  model: gpt-6.2-sol
+  akil_yurutme: medium
+  kimlik_dogrulama_turu: ChatGPT
 ortam:
-  isletim_sistemi: null
-  python: null
-  bagimlilik_kilidi: null
-  mcp: null
-  skill: null
-  ag_politikasi: null
+  isletim_sistemi: Ubuntu 26.04.1 LTS (x86_64)
+  python: "3.14.4"
+  bagimlilik_kilidi: bagimliliklar-py314.txt
+  mcp: tanimli_sunucu_yok
+  skill: ayri_temiz_codex_ortami
+  ag_politikasi: arac_ag_erisim_kapali
+calisma_ayarlari: yapilandirmalar/calisma.toml
+grup_profilleri: yapilandirmalar/gruplar.toml
+ortak_codex_ayarlari: yapilandirmalar/ortak.toml
+kabul_ozeti: testler/kabul.sha256
 gruplar:
   - standart
   - optimize
 grup_basina_tekrar: 5
 gorev: istemler/gorev.md
-not: "Null değerler yerel ön kontrolde doldurulacak; deney henüz çalıştırılmadı."
+not: "Yerel izolasyon ve yapay ölçüm doğrulandı. Asıl deney ve canlı ölçüm denemesi henüz çalıştırılmadı."

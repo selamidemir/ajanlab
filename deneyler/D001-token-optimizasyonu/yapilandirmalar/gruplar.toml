@@ -1,0 +1,6 @@
+[standart]
+gorev = "istemler/gorev.md"
+
+[optimize]
+gorev = "istemler/gorev.md"
+ek = "yapilandirmalar/optimize/ek-talimatlar.md"

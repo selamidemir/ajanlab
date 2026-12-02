@@ -1,0 +1,6 @@
+codex = "0.172.0"
+python = "3.14.4"
+kaynak_commit = "43d09bf1f39382bc2d66c4f892c9814901179ff8"
+sure_siniri_sn = 1800
+test_sure_siniri_sn = 120
+sira = ["standart", "optimize", "standart", "optimize", "standart", "optimize", "standart", "optimize", "standart", "optimize"]

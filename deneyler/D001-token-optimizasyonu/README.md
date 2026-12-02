@@ -31,15 +31,19 @@ Bir ajanı normal çalışma şartlarında, diğerini token tüketimini azaltmay
 
 Ajanların yaptığı değişiklikleri kendi yazdıkları testlerin yanı sıra bağımsız testlerle de kontrol edeceğiz. Bir ajanın az token harcaması, istenen işi yapamadıysa tek başına bir anlam ifade etmeyecek.
 
-Ayrıntılar: [deney planı](plan.md), [görev](istemler/gorev.md), [deney ayarları](deney.yaml).
+[Deney planı](plan.md) · [Görev](istemler/gorev.md) · [Deney ayarları](deney.yaml) · [Yerel hazırlık ve ilerleme kaydı](ilerleme.md)
 
 ## Durum
 
 - [x] Kaynak proje ve başlangıç commit'i seçildi.
 - [x] Görev ve deney planı hazırlandı.
-- [ ] Yerel kurulum ve bağımlılıkların sabitlenmesi.
-- [ ] Mevcut testlerin ve bağımsız doğrulama testlerinin kontrolü.
-- [ ] Ölçüm betiği ve deneme çalışması.
+- [x] Yerel kurulum ve bağımlılıkların sabitlenmesi.
+- [x] Mevcut testlerin, `--count` durumunun ve kaynak projedeki hazır seçeneklerin kontrolü.
+- [x] Codex JSONL şemasının ve ekran kaydı aşamalarının ön kontrolü.
+- [x] Bağımsız doğrulama testlerinin hazırlanması ve sabit kaynakta kontrolü.
+- [x] Eşit çalışma profilleri, temiz başlangıç, terminal görünümü ve yapay JSONL ölçümünün doğrulanması.
+- [x] Yerel ekran görüntüsü ve video denemesi.
+- [ ] Yetkilendirilmiş canlı ölçüm denemesi.
 - [ ] Asıl deneyler ve ekran kayıtları.
 - [ ] Sonuçların değerlendirilmesi ve video.
 

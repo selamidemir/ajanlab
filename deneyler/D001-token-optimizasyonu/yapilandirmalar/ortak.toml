@@ -1,0 +1,25 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+model_provider = "openai"
+approval_policy = "never"
+web_search = "disabled"
+default_permissions = "ajanlab"
+
+[features]
+apps = false
+plugins = false
+
+[permissions.ajanlab]
+extends = ":workspace"
+
+[permissions.ajanlab.filesystem]
+":root" = "deny"
+":minimal" = "read"
+":slash_tmp" = "deny"
+":tmpdir" = "write"
+
+[permissions.ajanlab.network]
+enabled = false
+
+[shell_environment_policy]
+inherit = "none"

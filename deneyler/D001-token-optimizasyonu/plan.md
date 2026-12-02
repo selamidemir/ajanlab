@@ -8,7 +8,7 @@ Her çalışma için AjanLab deposundan bağımsız, yeni bir kaynak kopyası ve
 
 ## İki grup arasındaki fark
 
-Standart grupta csvkit'in kendi talimatları ve Codex'in normal çalışma şekli korunacak. Gereksiz talimat veya uzun çıktılar özellikle üretilmeyecek.
+Standart grupta csvkit'in kendi talimatları ve ortak deney koşullarındaki Codex çalışma şekli korunacak. Gereksiz talimat veya uzun çıktılar özellikle üretilmeyecek.
 
 Optimize grupta aynı göreve ek olarak kısa çalışma kuralları kullanılacak: hedefli dosya arama, ihtiyaç kadar okuma, gerektiğinde kapsam genişletme, test ve log çıktılarının ölçülü kullanımı. Mevcut proje kuralları korunacak. Ayrıntılı hata bilgileri kaybedilmeyecek.
 
@@ -16,7 +16,7 @@ Bu ilk deney üç yöntemin birlikte etkisini araştırıyor. Her yöntemin ayr�
 
 ## Çalıştırma ve ölçüm
 
-Her grup beş kez çalıştırılacak. Sıra önceden belirlenip kaydedilecek; gruplar zaman etkisini azaltmak için dönüşümlü çalışacak. Her çalışma temiz kopyadan başlayacak, çözüm veya konuşma aktarılmayacak. Süre sınırı ve hata halinde izlenecek yol çalışmalardan önce sabitlenecek. Pilot sonuçlar asıl ölçümlere dahil edilmeyecek.
+Her grup beş kez çalıştırılacak. Sıra önceden belirlenip kaydedilecek; gruplar zaman etkisini azaltmak için dönüşümlü çalışacak. Her çalışma temiz kopyadan başlayacak, çözüm veya konuşma aktarılmayacak. Süre sınırı ve hata halinde izlenecek yol çalışmalardan önce sabitlenecek. Pilot sonuçlar asıl ölçümlere dahil edilmeyecek. [Çalışma ayarı](yapilandirmalar/calisma.toml) standartla başlayan dönüşümlü sırayı, ajan için 30 dakikayı ve test paketi başına 120 saniyeyi sabitler. Yarım kalan çalışmanın kayıtları korunur. Otomatik tekrar yapılmaz. Ayrı bir tekrar gerektiğinde yeni kimlik kullanılır ve önceki kimlik ile tekrar gerekçesi ilerleme kaydına yazılır.
 
 Her çalışma için girdi tokenı, önbelleğe alınmış girdi tokenı, çıktı tokenı, toplam token (girdi + çıktı), süre, araç çağrıları, belirlenebildiği ölçüde okunan dosyalar, test sonuçları ve bitiş durumu kaydedilecek. Önbellek tokenları girdi tokenına zaten dahilse tekrar toplanmayacak. Codex JSON olaylarının alanları yerel sürümde kontrol edilecek; eksik değerler sıfır sayılmayacak.
 
@@ -32,4 +32,4 @@ Mevcut csvkit testleri, yeni özelliğin kabul şartları ve kod farkı bağıms
 
 Kurulum ve başlangıç durumunu, iki grubun talimatlarını, çalışma sırasında anlamlı terminal görüntülerini, test sonuçlarını ve ölçüm tablosunu kaydedeceğiz. Ham kayıtlar ve özel testler yerel kalacak. Yayın için seçilen örnekler gerçek bir çalışmaya ait olacak; örneğin çalışma numarası raporda belirtilecek. Hesap, anahtar ve kişisel bilgiler kontrol edilmeden kayıtlar paylaşılmayacak.
 
-Senaryo ve sonuç grafikleri deneyler tamamlandıktan sonra hazırlanacak.
+Hangi aşamada ekran görüntüsü veya video alınacağı [ilerleme kaydındaki çekim planında](ilerleme.md#ekran-görüntüsü-ve-video) belirtiliyor. Senaryo ve sonuç grafikleri deneyler tamamlandıktan sonra hazırlanacak.
