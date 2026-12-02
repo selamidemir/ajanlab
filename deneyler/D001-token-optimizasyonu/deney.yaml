@@ -1,0 +1,26 @@
+id: D001
+durum: hazirlik
+kaynak:
+  repo: https://github.com/wireservice/csvkit.git
+  commit: 43d09bf1f39382bc2d66c4f892c9814901179ff8
+  surum: "2.2.0"
+  lisans: MIT
+ajan:
+  arac: Codex CLI
+  surum: null
+  model: null
+  akil_yurutme: null
+  kimlik_dogrulama_turu: null
+ortam:
+  isletim_sistemi: null
+  python: null
+  bagimlilik_kilidi: null
+  mcp: null
+  skill: null
+  ag_politikasi: null
+gruplar:
+  - standart
+  - optimize
+grup_basina_tekrar: 5
+gorev: istemler/gorev.md
+not: "Null değerler yerel ön kontrolde doldurulacak; deney henüz çalıştırılmadı."

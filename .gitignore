@@ -1,0 +1,23 @@
+# Yerel deney dosyaları
+**/calisma-alani/
+**/medya/
+**/ham-kayitlar/
+**/ozel-testler/
+**/yerel/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.coverage
+**/htmlcov/
+*.py[cod]
+*.log
+*.mp4
+*.mkv
+*.webm
+*.wav
+.env
+.env.*
+!.env.example
+**/.codex/
+**/auth.json
+**/credentials.json
