@@ -17,8 +17,10 @@ class Olcum:
         self.ogeler = {}
         self.turn = []
         self.bozuk = 0
+        self.ekran_olayi = None
 
     def ekle(self, satir):
+        self.ekran_olayi = None
         try:
             olay = json.loads(satir)
         except (ValueError, UnicodeError):
@@ -30,9 +32,13 @@ class Olcum:
         tur = olay.get("type")
         if tur in ("turn.completed", "turn.failed"):
             self.turn.append(olay)
+            self.ekran_olayi = (tur, {})
             return tur
         if tur not in ("item.started", "item.completed", "item.updated"):
-            return "turn.started" if tur == "turn.started" else None
+            if tur == "turn.started":
+                self.ekran_olayi = (tur, {})
+                return tur
+            return None
         oge = olay.get("item")
         if not isinstance(oge, dict):
             return None
@@ -41,6 +47,15 @@ class Olcum:
             return None
         yeni = kimlik not in self.ogeler
         self.ogeler[kimlik] = ad
+        if ad == "command_execution" and tur == "item.completed":
+            kod = oge.get("exit_code")
+            self.ekran_olayi = ("komut_bitti", {"cikis_kodu": kod if type(kod) is int else None})
+        elif ad == "file_change" and tur == "item.completed":
+            degisiklik = oge.get("changes")
+            self.ekran_olayi = (ad, {"dosya_sayisi": len(degisiklik) if isinstance(degisiklik, list) else None,
+                                     "uygulandi": oge.get("status") != "failed"})
+        elif yeni and ad != "file_change":
+            self.ekran_olayi = (ad, {})
         return ad if yeni else None
 
     def sonuc(self, kod, sure, zaman_asimi=False, kesildi=False):
@@ -73,7 +88,7 @@ class Olcum:
                 "arac_cagrilari": dict(Counter(self.ogeler.values()))}
 
 
-def akisi_kaydet(komut, istem, konum, env, ham, sure, goster):
+def akisi_kaydet(komut, istem, konum, env, ham, sure, goster, medya=None):
     once = monotonic()
     zaman_asimi = Event()
     kesildi = False
@@ -105,6 +120,9 @@ def akisi_kaydet(komut, istem, konum, env, ham, sure, goster):
                     olay = olcum.ekle(satir)
                     if olay:
                         goster(olay)
+                    if medya and olcum.ekran_olayi:
+                        ad, degerler = olcum.ekran_olayi
+                        medya(ad, **degerler)
                 kod = surec.wait()
             except KeyboardInterrupt:
                 kesildi = True

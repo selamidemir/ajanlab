@@ -36,3 +36,7 @@ Her çalışma UTC zaman damgası, grup ve UUID parçasından oluşan bir D001 k
 | `<kimlik>/medya/` | `<kimlik>-baslangic.mp4`, `<kimlik>-test-sonu.png` gibi yerel dosyalar |
 
 JSONL'de aynı araç öğesinin başlangıç, güncelleme ve bitiş olayları kimlikle birleştirilir. Terminal yalnızca olay türlerini ve özeti gösterir. Eksik token değerleri boş kalır. Canlı çalışmanın testleri geçerse durum manuel patch incelemesi beklediğini belirtir. Profil sırası ve süre sınırları [çalışma ayarında](../yapilandirmalar/calisma.toml). Ortak araçlar [AjanLab araç dizininde](../../../araclar/README.md).
+
+## Otomatik medya
+
+Yapay ve canlı kiplerde ekran kaydı varsayılan olarak açık. `--medyasiz` aynı yapay akışın kayıt yükü karşılaştırmasında kullanılır. İzolasyon kontrolü kipinde ekran açılmaz. Kullanılan görüntü ve paket biçimi [ortak medya paketi sözleşmesinde](../../../araclar/MEDYA-PAKETI.md).

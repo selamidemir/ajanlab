@@ -127,3 +127,24 @@ ffmpeg -nostdin -f x11grab -video_size 1280x600 -framerate 15 \
 ```
 
 Gerçek çekimde süre ve aşama adı çalışma kaydına göre seçilir. Bu doğrulama, GNOME Wayland masaüstü kaydını kapsamıyor. Özel test dosyası ve ham kayıtlar Git dışında tutuldu. Yerelde görülen Codex giriş türüyle canlı hizmet erişimi, gerçek JSONL olayları ve başarıyla tamamlanan bir aday patch ileride yetkilendirilmiş denemede doğrulanacak.
+
+## 2 Aralık 2026 · Otomatik medya üretimi
+
+Ortak ekran, kayıt, envanter, karşılaştırma ve denetim bileşenleri [medya paketi sözleşmesinde](../../araclar/MEDYA-PAKETI.md) belgelendi. D001 yürütücüsü kaynak ve izin kontrollerinden sonra Xvfb ekranını açıyor. Video, ajan süreci başlamadan kayıt alıyor ve doğrulama ile sonuç ekranından sonra kapanıyor. Deney kimliği, grup, yapılandırılan model, ajan süresi ve gerçek olayların güvenli özetleri ekranla eşleşiyor.
+
+İlk yapay açılışta Pillow'un `ImageTk` bileşeni sistem paketinde yoktu. Ekran resmi, mevcut Tk'nin PPM okuyucusuyla aktarılınca sistem paketi değiştirilmeden çalıştı. İki yapay pakette olay zamanları sıralı ve video süresi içindeydi. PNG'ler ile H.264 videoları 1920×1080 doğrulandı. İki paketin her birinde yedi PNG ve bir MP4, yapay karşılaştırmada iki PNG ve bunların JSON kaynak verisi oluştu. Ölçüm ve medya birim testlerinin yedisi geçti.
+
+Kayıt yükü denetiminde 14 araç olayı üreten aynı yapay alt süreç beş kez kayıt açık, beş kez kayıt kapalı çalıştırıldı. Çiftlerde hangi kipin önce geldiği dönüşümlüydü. Başlatma ve sonlandırma ölçüm aralığının dışında tutuldu. Eşleştirilmiş süre farkları +2, −1, 0, −1 ve +2 ms. Ortanca fark 0 ms ve önceden belirlenen %5 yerel kontrol eşiğinin içinde. Bu ölçüm kısa yapay akış için. İki canlı pilot da kayıt açıkken yürütüldü.
+
+Her grupta birer canlı pilot ayrı temiz kaynak kopyasında çalıştı. Kaynak, ortak görev, çalışma profili ve kabul testi özetleri eşleşti. Yalnızca optimize grubun ek talimatı vardı.
+
+| Grup ve çalışma kimliği | Ajan süresi | Girdi / önbellekli girdi / çıktı | Toplam token | Video | PNG |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Standart · `D001-20261202T172113Z-standart-bfb8b92fcb5d` | 114,600 sn | 487.047 / 450.048 / 4.264 | 491.311 | 123,53 sn | 18 |
+| Optimize · `D001-20261202T172345Z-optimize-3c52f8ae4009` | 109,169 sn | 317.109 / 278.656 / 4.231 | 321.340 | 118,07 sn | 15 |
+
+İkisinde de 370 upstream test ve 13 bağımsız kabul testi geçti. Upstream paketinde dörder test atlandı. Aday değişikliklerinin dosya farkları ve `git diff --check` incelendi. Toplam token girdi ve çıktının toplamı. Her grupta tek gözlem olduğundan bu kayıtlar altyapı pilotu olarak tutuluyor.
+
+Standart videonun 1.853, optimize videonun 1.771 karesi 1920×1080 H.264 ve 15 kare/s olarak doğrulandı. Videolar FFmpeg ile baştan sona çözümlendi. Başlangıç, orta ve sonuç video kareleri ile tüm PNG'ler görsel olarak incelendi. Standart envanterindeki 44 ve optimize envanterindeki 49 olay zaman sıralı ve video aralığında. Envanterlerde ve incelenen karelerde hesap, anahtar, özel test veya ham komut içeriği görülmedi. Kopyalanan yerel kimlik dosyaları süreç bitiminde kaldırıldı. Ham dosyalar yerelde tutuldu ve envanterin yayın durumu inceleme bekliyor olarak bırakıldı.
+
+Karşılaştırma komutu iki pilot için bir PNG tablo, bir PNG grafik, bir kaynak veri JSON'u ve bir envanter üretti. Paket ve dosyalar yerel teslim listesinde tam yollarıyla tutuldu. SahneOps için yalnızca aktarım sözleşmesi belgelendi. D001'in asıl çalışma serisi başlatılmadı.

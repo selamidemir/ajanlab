@@ -10,7 +10,7 @@ AjanLab'da bu konular üzerinde çalışacağız. Farklı araçları ve çalış
 
 | No | Konu | Durum |
 | --- | --- | --- |
-| D001 | [Yapay zeka ajanlarında token tasarrufu](deneyler/D001-token-optimizasyonu/README.md) | [Yerel deney altyapısı doğrulandı](deneyler/D001-token-optimizasyonu/ilerleme.md) |
+| D001 | [Yapay zeka ajanlarında token tasarrufu](deneyler/D001-token-optimizasyonu/README.md) | [İki canlı pilot doğrulandı](deneyler/D001-token-optimizasyonu/ilerleme.md) |
 
 Sonuçları henüz alınmamış deneyleri tamamlanmış gibi değerlendirmiyoruz. Beklediğimiz sonucu alamadığımız çalışmalar da burada yer alacak.
 

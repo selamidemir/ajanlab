@@ -27,4 +27,4 @@ gruplar:
   - optimize
 grup_basina_tekrar: 5
 gorev: istemler/gorev.md
-not: "Yerel izolasyon ve yapay ölçüm doğrulandı. Asıl deney ve canlı ölçüm denemesi henüz çalıştırılmadı."
+not: "Yerel izolasyon, yapay ölçüm ve iki canlı medya pilotu doğrulandı. Asıl deney serisi başlamadı."

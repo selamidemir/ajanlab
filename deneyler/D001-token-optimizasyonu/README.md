@@ -42,9 +42,9 @@ Ajanların yaptığı değişiklikleri kendi yazdıkları testlerin yanı sıra 
 - [x] Codex JSONL şemasının ve ekran kaydı aşamalarının ön kontrolü.
 - [x] Bağımsız doğrulama testlerinin hazırlanması ve sabit kaynakta kontrolü.
 - [x] Eşit çalışma profilleri, temiz başlangıç, terminal görünümü ve yapay JSONL ölçümünün doğrulanması.
-- [x] Yerel ekran görüntüsü ve video denemesi.
-- [ ] Yetkilendirilmiş canlı ölçüm denemesi.
+- [x] Ortak 1080p kayıt, medya envanteri ve yapay karşılaştırma doğrulaması.
+- [x] Standart ve optimize gruplarında birer canlı pilot ve medya paketi doğrulaması.
 - [ ] Asıl deneyler ve ekran kayıtları.
 - [ ] Sonuçların değerlendirilmesi ve video.
 
-Henüz deney yapılmadı. Bu nedenle paylaşabileceğimiz bir ölçüm sonucu yok.
+İki pilot, kayıt ve ölçüm altyapısını doğrulamak için kullanıldı. Asıl deney serisi henüz başlamadı.

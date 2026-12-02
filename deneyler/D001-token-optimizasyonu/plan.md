@@ -32,4 +32,4 @@ Mevcut csvkit testleri, yeni özelliğin kabul şartları ve kod farkı bağıms
 
 Kurulum ve başlangıç durumunu, iki grubun talimatlarını, çalışma sırasında anlamlı terminal görüntülerini, test sonuçlarını ve ölçüm tablosunu kaydedeceğiz. Ham kayıtlar ve özel testler yerel kalacak. Yayın için seçilen örnekler gerçek bir çalışmaya ait olacak; örneğin çalışma numarası raporda belirtilecek. Hesap, anahtar ve kişisel bilgiler kontrol edilmeden kayıtlar paylaşılmayacak.
 
-Hangi aşamada ekran görüntüsü veya video alınacağı [ilerleme kaydındaki çekim planında](ilerleme.md#ekran-görüntüsü-ve-video) belirtiliyor. Senaryo ve sonuç grafikleri deneyler tamamlandıktan sonra hazırlanacak.
+Hangi aşamada ekran görüntüsü veya video alınacağı [ilerleme kaydındaki çekim planında](ilerleme.md#ekran-görüntüsü-ve-video) belirtiliyor. Ortak kayıt aracı, yapay doğrulama ve canlı pilotlarda ayrı bir Xvfb ekranından çalışma videosu ve aşama PNG'leri üretir. Bu çıkışlar çalışma kimliğiyle aynı medya envanterine bağlanır. Pilot karşılaştırma grafikleri altyapı doğrulamasıdır. Asıl deney sonuçları ayrı değerlendirilir. Senaryo, seslendirme ve kurgu SahneOps aşamasına aittir.

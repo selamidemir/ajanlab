@@ -16,6 +16,7 @@ KOK = D001.parents[1]
 sys.path.insert(0, str(KOK))
 
 from araclar.calisma import alan_ac, temiz_kaynak, terminal
+from araclar.medya import Kayit, ozet_bilgisi
 from araclar.olcum import akisi_kaydet, dosyaya_yaz
 
 YAPILANDIRMA = D001 / "yapilandirmalar"
@@ -76,6 +77,9 @@ def argumanlar():
     kip.add_argument("--yapay", type=Path, help="Kota harcamadan oynatılacak örnek JSONL")
     kip.add_argument("--izolasyon-kontrolu", action="store_true", help="Yalnızca yerel Codex sandbox denetimi")
     kip.add_argument("--canli", action="store_true", help="Yetkilendirildikten sonra gerçek Codex çağrısı")
+    p.add_argument("--medya", dest="medya", action="store_true", default=True,
+                   help="16:9 medya paketi (yapay ve canlı kiplerde varsayılan)")
+    p.add_argument("--medyasiz", dest="medya", action="store_false")
     p.add_argument("--kimlik-dosyasi", type=Path, help="Canlı çalışma için dışarıdaki yerel Codex auth.json")
     a = p.parse_args()
     if a.canli != bool(a.kimlik_dosyasi):
@@ -171,11 +175,12 @@ def codex_ortami(a, alan, kaynak, env):
             "-C", str(kaynak), "-"], sandbox, arac_env
 
 
-def testler(a, alan, kaynak, sandbox, env):
+def testler(a, alan, kaynak, sandbox, env, medya, veri):
     hedef = alan / "test-sonuclari"
     kabuk = json.dumps([str(parca) for parca in sandbox])
     env = {**env, "AJANLAB_SANDBOX": kabuk}
     sonuc = {}
+    veri["testler"] = sonuc
     for ad, komut in {
         "upstream": [*sandbox, a.python, "-m", "pytest", "-q", "-p", "no:cacheprovider"],
         "kabul": [a.python, KABUL, kaynak, "-v"],
@@ -189,6 +194,8 @@ def testler(a, alan, kaynak, sandbox, env):
             except subprocess.TimeoutExpired:
                 bilgi = {"cikis_kodu": None, "zaman_asimi": True}
         sonuc[ad] = {**bilgi, "sure_sn": round(monotonic() - once, 3)}
+        if medya:
+            medya(f"{ad}_bitti", sonuc=ozet_bilgisi(veri), cikis_kodu=bilgi["cikis_kodu"])
     dosyaya_yaz(hedef / "sonuc.json", {"kimlik": alan.name, **sonuc})
     return sonuc
 
@@ -217,7 +224,9 @@ def main():
     def goster(olay):
         terminal(alan.name, olay)
 
+    kayit = None
     kaydet()
+    print(f"D001 · Token optimizasyonu | {a.grup} | {ortak['model']}", flush=True)
     print(f"Çalışma {alan.name}\nDizin {alan}", flush=True)
     try:
         python_denetle(a, env)
@@ -233,13 +242,24 @@ def main():
             komut, sandbox = [sys.executable, "-c", TEKRAR, a.yapay.resolve()], []
         else:
             komut, sandbox, env = codex_ortami(a, alan, kaynak, env)
+        if not a.izolasyon_kontrolu and a.medya:
+            kayit = Kayit(alan / "medya", "D001 · Token optimizasyonu", alan.name,
+                          a.grup, ortak["model"], kip)
+            kayit.olay("baslangic")
+        medya = kayit.olay if kayit else None
         if not a.izolasyon_kontrolu:
-            veri["olcum"] = akisi_kaydet(komut, istem, kaynak, env, ham, AYAR["sure_siniri_sn"], goster)
+            if medya:
+                medya("ajan_basladi")
+            veri["olcum"] = akisi_kaydet(komut, istem, kaynak, env, ham, AYAR["sure_siniri_sn"], goster, medya)
+            if medya:
+                medya("ajan_bitti", sonuc=ozet_bilgisi(veri))
             if veri["olcum"]["ajan_durumu"] == "kesildi":
                 veri["durum"] = "kesildi"
                 return 130
         goster("Bağımsız doğrulama başladı")
-        veri["testler"] = testler(a, alan, kaynak, sandbox, env)
+        if medya:
+            medya("test_basladi")
+        veri["testler"] = testler(a, alan, kaynak, sandbox, env, medya, veri)
         upstream = veri["testler"]["upstream"]["cikis_kodu"]
         kabul = veri["testler"]["kabul"]["cikis_kodu"]
         goster(f"Test çıkış kodları · upstream {upstream} · kabul {kabul}")
@@ -266,9 +286,17 @@ def main():
         veri["durum"] = "kesildi"
         return 130
     finally:
-        kaydet()
         if a.canli:
             (alan / "codex-ev" / "auth.json").unlink(missing_ok=True)
+        if kayit:
+            kayit.olay("sonuc", sonuc=ozet_bilgisi(veri))
+            try:
+                kayit.kapat()
+                veri["medya"] = {"durum": "tamamlandi", "envanter": "medya/envanter.json"}
+            except (OSError, RuntimeError, subprocess.SubprocessError) as hata:
+                veri["medya"] = {"durum": "hata", "hata_turu": type(hata).__name__}
+                goster("Medya tamamlanamadı · ham-kayitlar/medya.stderr")
+        kaydet()
         goster(f"Durum {veri['durum']} · olcum.json")
 
 

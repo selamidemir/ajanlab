@@ -5,3 +5,5 @@
 - `test_olcum.py` örnek olaylar ve yerel alt süreçlerle ölçüm testlerini çalıştırır. AjanLab kökünden `python3 -m unittest -v araclar.test_olcum`.
 
 Deneyin istemi, kaynak commit'i, profili, kabul ölçütleri ve deney giriş noktası ilgili deney dizininde tutulur. D001 kullanımı için [çalıştırma belgesine](../deneyler/D001-token-optimizasyonu/betikler/README.md) bakın.
+
+Ortak kayıt ekranı, H.264 üretimi, envanter, karşılaştırma ve doğrulama için [medya paketi sözleşmesine](MEDYA-PAKETI.md) bakın. D001 giriş noktası ekranı olay özetleriyle besler. Medya paketini doğrulamak için `python3 -m unittest -v araclar.test_medya` kullanılabilir.
